@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fitness App PRO MAX 2.0</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>🏋️ Fitness App PRO MAX 2.0</header>
+
+    <nav>
+        <button class="active" onclick="showPage('A',this)">Treino A</button>
+        <button onclick="showPage('B',this)">Treino B</button>
+        <button onclick="showPage('C',this)">Treino C</button>
+        <button onclick="showPage('D',this)">Treino D</button>
+        <button onclick="showPage('Dieta',this)">Dieta</button>
+        <button onclick="showPage('Relatorio',this)">📊 Relatório</button>
+    </nav>
+
+    <!-- TREINO EXEMPLO: Treino A -->
+    <div id="A" class="page active card check">
+        <h2>Treino A – Pernas</h2>
+        <label><input id="a1" type="checkbox"> Agachamento</label>
+        <label><input id="a2" type="checkbox"> Leg Press</label>
+        <label><input id="a3" type="checkbox"> Afundo</label>
+        <label><input id="a4" type="checkbox"> Extensora</label>
+        <label><input id="a5" type="checkbox"> Flexora</label>
+        <label><input id="a6" type="checkbox"> Panturrilha</label>
+
+        <div class="progress">
+            <div>Progresso do dia:</div>
+            <progress id="progressA" value="0" max="6"></progress>
+        </div>
+
+        <button onclick="saveDay('A')">💾 Salvar treino do dia</button>
+
+        <!-- Cronômetro Cardio -->
+        <div class="card">
+            <h3>⏱️ Cronômetro Cardio</h3>
+            <div id="timerA">00:00</div>
+            <button onclick="startTimer('A')">Iniciar</button>
+            <button onclick="pauseTimer('A')">Pausar</button>
+            <button onclick="resetTimer('A')">Resetar</button>
+        </div>
+    </div>
+
+    <!-- TREINO B -->
+    <div id="B" class="page card check">
+        <h2>Treino B – Peito / Ombro / Tríceps</h2>
+        <label><input id="b1" type="checkbox"> Supino reto</label>
+        <label><input id="b2" type="checkbox"> Supino inclinado</label>
+        <label><input id="b3" type="checkbox"> Desenvolvimento</label>
+        <label><input id="b4" type="checkbox"> Elevação lateral</label>
+        <label><input id="b5" type="checkbox"> Tríceps corda</label>
+        <label><input id="b6" type="checkbox"> Mergulho</label>
+
+        <div class="progress">
+            <div>Progresso do dia:</div>
+            <progress id="progressB" value="0" max="6"></progress>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Cronômetro Cardio</h3>
+            <div id="timerA">00:00</div>
+            <button onclick="startTimer('A')">Iniciar</button>
+            <button onclick="pauseTimer('A')">Pausar</button>
+            <button onclick="resetTimer('A')">Resetar</button>
+        </div>
+    </div>
+
+    <!-- TREINO C -->
+    <div id="C" class="page card check">
+        <h2>Treino C – Cardio + Abdômen</h2>
+        <label><input id="c1" type="checkbox"> Cardio</label>
+        <label><input id="c2" type="checkbox"> Crunch</label>
+        <label><input id="c3" type="checkbox"> Elevação pernas</label>
+        <label><input id="c4" type="checkbox"> Prancha</label>
+        <label><input id="c5" type="checkbox"> Oblíquo</label>
+
+        <div class="progress">
+            <div>Progresso do dia:</div>
+            <progress id="progressC" value="0" max="5"></progress>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Cronômetro Cardio</h3>
+            <div id="timerA">00:00</div>
+            <button onclick="startTimer('A')">Iniciar</button>
+            <button onclick="pauseTimer('A')">Pausar</button>
+            <button onclick="resetTimer('A')">Resetar</button>
+        </div>
+    </div>
+
+    <!-- TREINO D -->
+    <div id="D" class="page card check">
+        <h2>Treino D – Costas / Bíceps</h2>
+        <label><input id="d1" type="checkbox"> Puxada frontal</label>
+        <label><input id="d2" type="checkbox"> Remada baixa</label>
+        <label><input id="d3" type="checkbox"> Remada unilateral</label>
+        <label><input id="d4" type="checkbox"> Pulldown</label>
+        <label><input id="d5" type="checkbox"> Rosca direta</label>
+        <label><input id="d6" type="checkbox"> Rosca alternada</label>
+
+        <div class="progress">
+            <div>Progresso do dia:</div>
+            <progress id="progressD" value="0" max="6"></progress>
+        </div>
+
+        <div class="card">
+            <h3>⏱️ Cronômetro Cardio</h3>
+            <div id="timerA">00:00</div>
+            <button onclick="startTimer('A')">Iniciar</button>
+            <button onclick="pauseTimer('A')">Pausar</button>
+            <button onclick="resetTimer('A')">Resetar</button>
+        </div>
+    </div>
+
+    <!-- DIETA -->
+    <div id="Dieta" class="page card">
+        <h2>Dieta Simples</h2>
+        <p>🍳 Café da manhã: 2 ovos + 1 fruta média (banana, maçã ou mamão). Opcional: pão integral</p>
+        <p>🍛 Almoço: 3 colheres de arroz + 1 concha feijão + 120-150g proteína + salada</p>
+        <p>🍌 Lanche: 1 fruta + 1 ovo ou pão integral</p>
+        <p>🍽️ Jantar: 2 colheres de arroz + 1 concha feijão + 100-150g proteína + salada</p>
+        <p>🌙 Ceia: 1 fruta ou 1 ovo cozido</p>
+    </div>
+
+    <!-- RELATÓRIO -->
+    <div id="Relatorio" class="page card">
+        <h2>📊 Relatório Semanal</h2>
+        <p id="totalExercises">Exercícios completados últimos 7 dias: 0</p>
+        <p id="totalCalories">Calorias gastas (aprox.): 0 kcal</p>
+        <canvas id="chart" height="150"></canvas>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
